@@ -1,27 +1,18 @@
-# proyecto-domicilios
+## Preguntas de negocio
 
-Análisis de pedidos de domicilios con Python, SQL y Power BI.
+1. ¿Cuál es el ranking de ciudades por ventas (valor total de pedidos entregados)?
+2. ¿Qué categorías de comercio tienen más pedidos en cada mes del año?
+3. ¿Qué porcentaje de los pedidos entregados recibe calificación?
+4. ¿Qué porcentaje de los pedidos se cancela en cada ciudad?
+5. ¿Cuál es el tiempo promedio de entrega por ciudad?
+6. ¿Cuál es el gasto promedio de un cliente Prime frente a uno no Prime?
+7. ¿Cuál es la propina promedio por pedido entregado y qué porcentaje de pedidos deja propina?
+8. ¿Cuáles son los métodos de pago más usados y su valor promedio por pedido?
 
-## Estructura del proyecto
+## Definiciones
 
-```
-proyecto-domicilios/
-├── data/
-│   ├── pedidos_limpio.csv
-│   ├── clientes.csv
-│   └── repartidores.csv
-├── notebooks/
-├── sql/
-├── powerbi/
-└── README.md
-```
+- **Ventas:** suma de `valor_pedido` de los pedidos con estado "Entregado".
+- **Gasto de un cliente:** suma de `valor_pedido` de sus pedidos entregados.
+- **Propina promedio:** sobre pedidos entregados; se reporta con y sin los pedidos de propina 0.
+- **Tiempo de entrega:** `tiempo_entrega_min` (solo existe en pedidos entregados).
 
-## Datos
-
-| Archivo | Filas | Columnas |
-|---|---|---|
-| `pedidos_limpio.csv` | 26.457 | id_pedido, fecha_pedido, ciudad, categoria_comercio, id_cliente, id_repartidor, valor_pedido, costo_envio, propina, metodo_pago, estado, tiempo_entrega_min, calificacion |
-| `clientes.csv` | 1.200 | id_cliente, ciudad, fecha_registro, es_prime |
-| `repartidores.csv` | 180 | id_repartidor, ciudad, vehiculo, fecha_ingreso |
-
-`pedidos` se relaciona con `clientes` por `id_cliente` y con `repartidores` por `id_repartidor`.
